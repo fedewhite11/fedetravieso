@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🥖 Pan Pepe la Cabra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMD/CDyIaspGq+gQh28dG42t7W516f1N26B33QO/PzUjM3I1e9F4h1jF6kG9A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* ======== ESTILO GENERAL ======== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fffdf6;
+      transition: background 0.3s ease;
+      --color-azul-neon: #ffb703;
+      scroll-behavior: smooth;
+    }
+
+    .navbar {
+      background-color: #8d5524;
+    }
+
+    h1, h2, h3 {
+      color: #5c4033;
+    }
+
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======== BOTÓN FLOTANTE DE AVISO ======== */
+    #btnAvisoFlotante {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 1050; /* Sobrepasa al footer */
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      padding: 0;
+      font-size: 1.2rem;
+    }
+    
+    /* ======== FOOTER (Estilo de botones sociales) ======== */
+    footer {
+      background-color: #5c4033;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    
+    .social-buttons .btn {
+      color: white;
+      margin: 0 5px;
+      font-size: 1.2rem;
+      width: 40px;
+      height: 40px;
+      line-height: 25px;
+      border-radius: 50%;
+      transition: background-color 0.3s, transform 0.2s;
+      border: none;
+    }
+    
+    .social-buttons .btn:hover {
+        transform: scale(1.1);
+    }
+    
+    .btn-facebook { background-color: #3b5998; }
+    .btn-instagram { 
+        background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    }
+    .btn-whatsapp { background-color: #25d366; }
+    .btn-twitter { background-color: #1da1f2; }
+    .btn-tiktok { background-color: #000000; }
+    
+    /* Estilos para las imágenes de carrusel */
+    .carousel-item img {
+        height: 400px;
+        object-fit: cover;
+    }
+
+    /* Estilo específico para el Carrusel de Testimonios (CORREGIDO) */
+    #testimonials-carousel .carousel-item {
+        background-color: #f3e9d8; /* Fondo claro para testimonios */
+        padding: 40px 20px;
+        min-height: 250px; /* Asegura un alto mínimo para ver el slide */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #testimonials-carousel h5 {
+        color: #8d5524;
+        font-style: italic;
+    }
+    #testimonials-carousel p {
+        color: #5c4033;
+        font-weight: bold;
+    }
+
+    /* Estilo para el banner final */
+    #final-banner img {
+        width: 100%;
+        height: auto;
+        max-height: 600px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  
+  <button id="btnAvisoFlotante" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modalAviso" title="Aviso Importante">
+    <i class="fas fa-bullhorn"></i>
+  </button>
+  
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🥖 Pan Pepe la Cabra</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#catalogo">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonios">Opiniones ⭐</a></li>
+          <li class="nav-item"><a class="nav-link" href="#descuento">Descuento 🎁</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">Ayuda / FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#carrito">Carrito</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pedido">Pedido</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div style="margin-top: 80px;"></div>
+
+  <section class="container text-center my-5 fade-in">
+    <h1 class="fw-bold">Bienvenido a Pan Pepe la Cabra 🍞</h1>
+    <p class="lead text-muted">Pan artesanal hecho con amor y harina del alma.</p>
+  </section>
+  
+  ---
+
+  <section id="catalogo" class="container my-5 fade-in">
+    <h2 class="text-center mb-4">Nuestros Productos</h2>
+
+    <div id="product-carousel" class="carousel slide mb-5 shadow rounded" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-inner" id="carousel-inner">
+        </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#product-carousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#product-carousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>
+    <div class="row" id="product-list"></div>
+  </section>
+  
+  ---
+
+  <section id="testimonios" class="container my-5 fade-in pt-5">
+    <h2 class="text-center mb-4">Lo que dicen nuestros clientes</h2>
+    
+    <div id="testimonials-carousel" class="carousel slide shadow rounded" data-bs-ride="carousel" data-bs-interval="7000">
+        <div class="carousel-inner" id="testimonials-inner">
+            </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonials-carousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior testimonio</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonials-carousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente testimonio</span>
+        </button>
+    </div>
+  </section>
+  
+  ---
+
+  <section id="descuento" class="container my-5 fade-in">
+    <h3 class="text-center mb-4">🎂 ¡Obtén un 15% de Descuento!</h3>
+    <p class="text-center lead">Regístra tu fecha de cumpleaños para recibir un código de **15% de descuento** en tu correo especial para ese día.</p>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form id="formDescuento" class="border rounded p-4 bg-white shadow">
+                <div class="mb-3">
+                    <label for="birthDate" class="form-label">Tu Fecha de Cumpleaños</label>
+                    <input type="date" id="birthDate" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label for="emailDescuento" class="form-label">Tu Correo Electrónico</label>
+                    <input type="email" id="emailDescuento" class="form-control" placeholder="ejemplo@correo.com" required />
+                </div>
+                <button type="submit" class="btn btn-warning w-100">Regístrar y Obtener Oferta</button>
+                <div id="discountMessage" class="mt-3 text-center d-none alert"></div>
+            </form>
+        </div>
+    </div>
+  </section>
+  
+  ---
+
+  <section id="faq" class="container my-5 fade-in">
+    <h3 class="text-center mb-4">❓ Preguntas Frecuentes y Ayuda</h3>
+
+    <div class="accordion" id="accordionFAQ">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    ¿Cuál es su horario de atención/entrega?
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionFAQ">
+                <div class="accordion-body">
+                    Estamos disponibles para pedidos de Lunes a Sábado de **7:00 a.m. a 5:00 p.m.** Los domingos solo aceptamos pedidos para recoger en tienda de 8:00 a.m. a 12:00 p.m.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    ¿Usan ingredientes orgánicos o especiales?
+                </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionFAQ">
+                <div class="accordion-body">
+                    Utilizamos **masa madre** en todos nuestros panes y solo harina de alta calidad. Para panes integrales y de semillas, usamos ingredientes 100% orgánicos y locales.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed bg-info-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                    ✨ **Encuesta Rápida:** ¿Cómo calificarías nuestro pan? (15 segundos)
+                </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionFAQ">
+                <div class="accordion-body">
+                    <p class="fw-bold">¡Ayúdanos a mejorar! ¿Qué tan satisfecho estás con la calidad de nuestro pan?</p>
+                    <form id="formEncuesta">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="satisfaccion" id="radioExcelente" value="Excelente" required>
+                            <label class="form-check-label text-success" for="radioExcelente">
+                                ⭐️⭐️⭐️⭐️⭐️ (Excelente)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="satisfaccion" id="radioBueno" value="Bueno" required>
+                            <label class="form-check-label text-primary" for="radioBueno">
+                                ⭐️⭐️⭐️ (Bueno)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="satisfaccion" id="radioRegular" value="Regular" required>
+                            <label class="form-check-label text-warning" for="radioRegular">
+                                ⭐️ (Regular)
+                            </label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="satisfaccion" id="radioMalo" value="Malo" required>
+                            <label class="form-check-label text-danger" for="radioMalo">
+                                ❌ (Malo/Necesita mejorar)
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-success">Enviar Calificación</button>
+                        <div id="encuestaMensaje" class="mt-2 alert d-none"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFour">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                    ¿Puedo cambiar o cancelar un pedido?
+                </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionFAQ">
+                <div class="accordion-body">
+                    Aceptamos cambios o cancelaciones hasta **2 horas** antes de la hora de entrega programada, ya que trabajamos con pan fresco del día. Por favor, contáctanos por WhatsApp.
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  ---
+
+  <section id="carrito" class="container my-5 fade-in">
+    <h3 class="text-center mb-4">🛒 Carrito de Compras</h3>
+    <ul id="cart-list" class="list-group"></ul>
+  </section>
+
+  ---
+
+  <section id="pedido" class="container my-5 fade-in">
+    <h3 class="text-center mb-4">Genera tu Pedido Personalizado</h3>
+
+    <form id="formPedido" class="border rounded p-4 bg-white shadow">
+      <div class="mb-3">
+        <label for="nombreCliente" class="form-label">Nombre del cliente</label>
+        <input type="text" id="nombreCliente" class="form-control" required />
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <label for="selModelo" class="form-label">Modelo</label>
+          <select id="selModelo" class="form-select">
+            <option value="">Selecciona</option>
+            <option data-precio="50">Baguette</option>
+            <option data-precio="40">Integral</option>
+            <option data-precio="30">Blanco</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="selTalla" class="form-label">Tamaño</label>
+          <select id="selTalla" class="form-select">
+            <option value="">Selecciona</option>
+            <option>Pequeño</option>
+            <option>Mediano</option>
+            <option>Grande</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="selColor" class="form-label">Tipo</label>
+          <select id="selColor" class="form-select">
+            <option value="">Selecciona</option>
+            <option>Natural</option>
+            <option>Semilla</option>
+            <option>Centeno</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="inpCantidad" class="form-label">Cantidad</label>
+        <input type="number" id="inpCantidad" class="form-control" value="1" min="1" />
+      </div>
+
+      <button type="submit" class="btn btn-success">Generar pedido</button>
+      <button type="reset" class="btn btn-secondary">Limpiar</button>
+    </form>
+
+    <div class="mt-4 p-3 bg-light rounded">
+      <h5>Resumen del Pedido:</h5>
+      <p><strong>Cliente:</strong> <span id="outNombre">—</span></p>
+      <ul id="outLista" class="list-group mb-2">
+        <li class="text-muted">Aún no has generado tu pedido.</li>
+      </ul>
+      <p><strong>Total:</strong> <span id="outTotal">$0</span></p>
+      <button id="btnConfirmar" class="btn btn-primary" disabled>Confirmar pedido</button>
+    </div>
+  </section>
+
+  <section id="final-banner" class="container my-5 fade-in text-center">
+    <h2 class="mb-4">¡Pan Pepe, Siempre Delicioso!</h2>
+    <div class="shadow rounded">
+        <img src="https://i.ytimg.com/vi/AyRTqekLCyE/maxresdefault.jpg" alt="Imagen de un niño feliz comiendo pan">
+    </div>
+  </section>
+
+  <div class="modal fade" id="modalAviso" tabindex="-1" aria-labelledby="modalAvisoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="modalAvisoLabel"><i class="fas fa-exclamation-triangle me-2"></i> Aviso Importante de Pan Pepe</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p>⚠️ **Actualización de Precios:** Debido al incremento en el costo de la harina orgánica, nuestros precios han sido ajustados ligeramente a partir del 1 de Noviembre. ¡Agradecemos tu comprensión y preferencia!</p>
+                <p class="mb-0 text-muted small">Todos los pedidos se confirman vía WhatsApp para asegurar la frescura.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Aceptar y continuar</button>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <footer class="mt-5">
+    <div class="container">
+      <p class="mb-3">Síguenos en nuestras redes:</p>
+      <div class="social-buttons mb-3">
+        <a href="https://www.facebook.com/tupagina" target="_blank" class="btn btn-facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/tuusuario" target="_blank" class="btn btn-instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com/tuusuario" target="_blank" class="btn btn-twitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.tiktok.com/@tuusuario" target="_blank" class="btn btn-tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/521234567890" target="_blank" class="btn btn-whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p class="mb-0">© 2025 Pan Pepe la Cabra 🐐</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Lista de productos para el carrusel de productos
+    const products = [
+        { id: 1, name: "Baguette de Masa Madre", img: "https://www.thespruceeats.com/thmb/HWcoI5bWLjYryC8g44J_imlX3-0=/2100x1428/filters:fill(auto,1)/GettyImages-636741221-e5442b2f0b3a4d33a26ebf7deb237fed.jpg", price: 50 },
+        { id: 2, name: "Pan Integral Multigrano", img: "https://i.ytimg.com/vi/v8F6yJt1ULo/maxresdefault.jpg", price: 40 },
+        { id: 3, name: "Croissant de Mantequilla", img: "https://e00-telva.uecdn.es/assets/multimedia/imagenes/2020/10/05/16018972663315.jpg", price: 45 },
+        { id: 4, name: "Concha de Vainilla", img: "https://cdn1.matadornetwork.com/blogs/2/2018/10/conchas-mexicanas-shutterstock_409664776.jpg", price: 35 },
+        { id: 5, name: "Chocolatin", img: "https://th.bing.com/th/id/OIP.e8vGak2GdRJZOkxQGSx3AQHaEK?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3", price: 60 },
+    ];
+
+    // Lista de testimonios (NUEVO)
+    const testimonials = [
+        { id: 1, text: "El mejor pan de la ciudad, tiene un sabor casero que me recuerda a mi abuela. ¡La baguette es perfecta!", author: "Laura M." },
+        { id: 2, text: "Me encanta el pan integral, se siente la calidad de la masa madre. No lo cambio por nada, súper recomendado.", author: "Roberto G." },
+        { id: 3, text: "Las conchas son un sueño, suaves por dentro y con el azúcar crujiente. Es mi placer culposo de todos los fines de semana.", author: "Sofía P." },
+        { id: 4, text: "Rápido y delicioso. Hice un pedido grande para una reunión y todos preguntaron dónde lo compré. ¡Un éxito total!", author: "Javier R." },
+        { id: 5, text: "Probé el Croissant de mantequilla y es auténtico pan francés. Súper hojaldrado y con el punto exacto de sal.", author: "Andrea V." },
+        { id: 6, text: "Tienen un excelente servicio y el pan siempre llega fresco. ¡Es la única panadería donde compro ahora!", author: "Carlos S." },
+        { id: 7, text: "El pan de centeno es increíblemente sabroso y saludable. Ideal para mis sándwiches de la mañana.", author: "Elena N." },
+        { id: 8, text: "4 de 5 estrellas solo porque a veces se agotan rápido, pero su calidad es insuperable. ¡El mejor!", author: "Miguel D." },
+        { id: 9, text: "Mi hijo es fan del Chocolatin, siempre me pide que le compre uno. Es la mezcla perfecta de pan y chocolate.", author: "Patricia Z." },
+        { id: 10, text: "El Pan Pepe La Cabra es mi salvación para el desayuno. Esponjoso, con buen aroma y de buen tamaño. ¡Gracias!", author: "Jorge A." },
+    ];
+
+    
+    // Función para renderizar el carrusel/banner de productos
+    function renderCarousel() {
+        const carouselInner = document.getElementById("carousel-inner");
+        carouselInner.innerHTML = "";
+        
+        products.forEach((p, index) => {
+            const div = document.createElement("div");
+            div.className = `carousel-item ${index === 0 ? 'active' : ''}`;
+            div.innerHTML = `
+                <img src="${p.img}" class="d-block w-100" alt="${p.name}">
+                <div class="carousel-caption d-none d-md-block" style="background-color: rgba(92, 64, 51, 0.7); border-radius: 5px;">
+                    <h5>${p.name}</h5>
+                    <p>¡Solo a $${p.price} MXN!</p>
+                </div>
+            `;
+            carouselInner.appendChild(div);
+        });
+    }
+
+    // Función para renderizar el carrusel de testimonios (CORREGIDA)
+    function renderTestimonials() {
+        const testimonialsInner = document.getElementById("testimonials-inner");
+        testimonialsInner.innerHTML = "";
+
+        testimonials.forEach((t, index) => {
+            const div = document.createElement("div");
+            // Aseguramos que solo el primer item tenga 'active'
+            div.className = `carousel-item ${index === 0 ? 'active' : ''}`;
+            
+            // Estructura interna mejorada para asegurar el alto y centrado
+            div.innerHTML = `
+                <div class="d-flex flex-column justify-content-center align-items-center h-100 text-center">
+                    <p class="fs-4 fst-italic">"${t.text}"</p>
+                    <h5 class="mt-3 text-dark">— ${t.author}</h5>
+                </div>
+            `;
+            testimonialsInner.appendChild(div);
+        });
+    }
+
+    // LÓGICA GENERAL
+    document.addEventListener("DOMContentLoaded", () => {
+        renderCarousel(); 
+        renderTestimonials(); // Llamada a la función corregida
+        
+        const productList = document.getElementById("product-list");
+        const cartList = document.getElementById("cart-list");
+        const carrito = [];
+
+        function renderProducts() {
+            productList.innerHTML = "";
+            products.forEach((p) => {
+                const col = document.createElement("div");
+                col.className = "col-md-4 mb-3";
+                col.innerHTML = `
+                    <div class="card h-100 shadow-sm">
+                        <img src="${p.img}" class="card-img-top" alt="${p.name}">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">${p.name}</h5>
+                            <p>$${p.price} MXN</p>
+                            <button class="btn btn-primary me-2" onclick="addToCart(${p.id})">Agregar</button>
+                            <button class="btn btn-danger" onclick="removeFromCart(${p.id})">Eliminar</button>
+                        </div>
+                    </div>`;
+                productList.appendChild(col);
+            });
+        }
+
+        function renderCart() {
+            cartList.innerHTML = "";
+            if (carrito.length === 0) {
+                cartList.innerHTML = '<li class="list-group-item text-muted">El carrito está vacío.</li>';
+                return;
+            }
+            carrito.forEach((item) => {
+                const li = document.createElement("li");
+                li.className = "list-group-item d-flex justify-content-between align-items-center";
+                li.textContent = `${item.name}`;
+                const span = document.createElement("span");
+                span.textContent = `${item.qty} × $${item.price} = $${item.qty * item.price} MXN`;
+                li.appendChild(span);
+                cartList.appendChild(li);
+            });
+        }
+
+        window.addToCart = (id) => {
+            const product = products.find((p) => p.id === id);
+            const found = carrito.find((item) => item.id === id);
+            if (found) found.qty++;
+            else carrito.push({ ...product, qty: 1 });
+            renderCart();
+        };
+
+        window.removeFromCart = (id) => {
+            const index = carrito.findIndex((item) => item.id === id);
+            if (index !== -1) {
+                carrito[index].qty--;
+                if (carrito[index].qty <= 0) carrito.splice(index, 1);
+                renderCart();
+            }
+        };
+
+        renderProducts();
+        renderCart();
+        
+        // Lógica del Formulario de Pedido
+        const form = document.getElementById("formPedido");
+        const outNombre = document.getElementById("outNombre");
+        const outLista = document.getElementById("outLista");
+        const outTotal = document.getElementById("outTotal");
+        const btnConfirmar = document.getElementById("btnConfirmar");
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById("nombreCliente").value.trim();
+            const modelo = document.getElementById("selModelo");
+            const selectedOption = modelo.selectedOptions[0];
+            const precioText = selectedOption.getAttribute('data-precio');
+            const precio = precioText ? Number(precioText) : 0;
+            
+            const cantidad = Number(document.getElementById("inpCantidad").value || 0);
+            const talla = document.getElementById("selTalla").value;
+            const tipo = document.getElementById("selColor").value;
+            
+            if (!nombre || precio === 0 || !talla || !tipo || cantidad < 1) {
+                alert("Por favor completa todos los campos del pedido personalizado.");
+                return;
+            }
+
+            const total = precio * cantidad;
+
+            outNombre.textContent = nombre;
+            outLista.innerHTML = `
+                <li class="list-group-item"><strong>Producto:</strong> ${modelo.value}</li>
+                <li class="list-group-item"><strong>Tamaño:</strong> ${talla}</li>
+                <li class="list-group-item"><strong>Tipo:</strong> ${tipo}</li>
+                <li class="list-group-item"><strong>Cantidad:</strong> ${cantidad}</li>
+                <li class="list-group-item"><strong>Precio unitario:</strong> $${precio} MXN</li>
+            `;
+            outTotal.textContent = `$${total} MXN`;
+            btnConfirmar.disabled = false;
+        });
+        
+        // Lógica del Formulario de Descuento
+        const formDescuento = document.getElementById('formDescuento');
+        const discountMessage = document.getElementById('discountMessage');
+        
+        formDescuento.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const birthDate = document.getElementById('birthDate').value;
+            const email = document.getElementById('emailDescuento').value.trim();
+            
+            if (!birthDate || !email) {
+                discountMessage.className = 'mt-3 text-center alert alert-danger';
+                discountMessage.textContent = '❌ Por favor, introduce tu fecha de cumpleaños y correo.';
+                discountMessage.classList.remove('d-none');
+                return;
+            }
+            
+            // Simulación de registro exitoso
+            discountMessage.className = 'mt-3 text-center alert alert-success';
+            discountMessage.textContent = `🎉 ¡Gracias! Recibirás tu cupón de 15% en tu cumpleaños a ${email}.`;
+            discountMessage.classList.remove('d-none');
+            formDescuento.reset(); 
+        });
+        
+        // LÓGICA DE LA ENCUESTA
+        const formEncuesta = document.getElementById('formEncuesta');
+        const encuestaMensaje = document.getElementById('encuestaMensaje');
+
+        formEncuesta.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const calificacion = document.querySelector('input[name="satisfaccion"]:checked').value;
+            
+            // Simulación de envío exitoso
+            encuestaMensaje.className = 'mt-2 alert alert-success';
+            encuestaMensaje.textContent = `¡Gracias por tu opinión! Calificaste como: ${calificacion}.`;
+            encuestaMensaje.classList.remove('d-none');
+            
+            // Deshabilita los botones después de contestar
+            const radios = formEncuesta.querySelectorAll('input[name="satisfaccion"]');
+            radios.forEach(radio => radio.disabled = true);
+            formEncuesta.querySelector('button[type="submit"]').disabled = true;
+        });
+
+    });
+
+    // EFECTO DE LUZ EN EL FONDO (SE MANTIENE)
+    document.addEventListener("mousemove", (e) => {
+        const body = document.body;
+        const originalBg = "#fffdf6";
+        const { clientX: x, clientY: y } = e;
+        
+        // Solo aplica el efecto al mover sobre el cuerpo o html para evitar interferir con otros elementos
+        if (e.target.tagName.toLowerCase() === 'body' || e.target === document.documentElement) {
+            body.style.background = `radial-gradient(circle at ${x}px ${y}px, var(--color-azul-neon), ${originalBg} 400px)`;
+        } else {
+            body.style.background = originalBg;
+        }
+    });
+
+    document.addEventListener("mouseleave", () => {
+        document.body.style.background = "#fffdf6";
+    });
+  </script>
+</body>
+</html>
+
