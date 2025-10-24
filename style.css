@@ -1,0 +1,49 @@
+/* ======== ESTILO GENERAL ======== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fffdf6;
+  transition: background 0.3s ease;
+  --color-azul-neon: #ffb703;
+}
+
+.navbar {
+  background-color: #8d5524;
+}
+
+h1, h2, h3 {
+  color: #5c4033;
+}
+
+.fade-in {
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ======== CARRITO ======== */
+.added {
+  background-color: #d4edda; /* verde claro */
+}
+
+.removed {
+  background-color: #f8d7da; /* rojo claro */
+}
+
+/* ======== FORMULARIO ======== */
+form {
+  border: 2px solid #deb887;
+}
+
+/* ======== EFECTO DE LUZ ======== */
+body {
+  transition: background 0.2s ease;
+}
+
+/* ======== FOOTER ======== */
+footer {
+  background-color: #5c4033;
+}
+
